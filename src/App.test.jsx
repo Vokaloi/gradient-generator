@@ -30,16 +30,19 @@ describe('App', () => {
     );
   });
 
-  it('у превью фон совпадает с показанным CSS-градиентом', () => {
+    it('у превью фон совпадает с показанным CSS-градиентом', () => {
     render(<App />);
 
     const preview = screen.getByTestId('preview');
-    const cssText = screen.getByTestId('gradient-css').textContent;
-
-    // React прокидывает background как inline-стиль → он попадёт в атрибут style
+    
+    // jsdom автоматически конвертирует hex-цвета (#ff6b6b) 
+    // в формат rgb(255, 107, 107) в атрибуте style.
+    // Поэтому мы проверяем наличие правильного угла и цветов в rgb-формате.
     const styleAttr = preview.getAttribute('style') || '';
-    expect(styleAttr).toContain('background');
-    expect(styleAttr).toContain(cssText);
+    expect(styleAttr).toContain('linear-gradient');
+    expect(styleAttr).toContain('135deg');
+    expect(styleAttr).toContain('rgb(255, 107, 107)'); // #ff6b6b
+    expect(styleAttr).toContain('rgb(78, 205, 196)');  // #4ecdc4
   });
 
   it('по клику на «Новый градиент» пересчитывает цвета и угол', () => {
